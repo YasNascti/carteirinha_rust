@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InvestWallet</title>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --dark: #0f172a;
+            --text: #475569;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: var(--dark);
+            background: white;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .header {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            max-width: 1180px;
+            margin: auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-login {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .btn-primary,
+        .btn-secondary,
+        .btn-white {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            color: white;
+            background: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .hero {
+            max-width: 1180px;
+            min-height: 650px;
+            margin: auto;
+            padding: 90px 20px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .tag {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            max-width: 650px;
+            margin: 18px 0;
+            font-size: 56px;
+            line-height: 1.1;
+        }
+
+        .hero h1 strong,
+        .section-title strong {
+            color: var(--primary);
+        }
+
+        .hero p {
+            max-width: 570px;
+            color: var(--text);
+            font-size: 18px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 32px;
+        }
+
+        .hero-info {
+            display: flex;
+            gap: 45px;
+            margin-top: 55px;
+        }
+
+        .hero-info div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-info strong {
+            font-size: 20px;
+        }
+
+        .hero-info span {
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .hero-card {
+            padding: 30px;
+            border-radius: 20px;
+            color: white;
+            background: linear-gradient(145deg, #1d4ed8, #172554);
+            box-shadow: 0 25px 60px #2563eb55;
+        }
+
+        .card-header,
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-header {
+            color: #bfdbfe;
+        }
+
+        .status {
+            color: #4ade80;
+        }
+
+        .hero-card h2 {
+            margin-top: 28px;
+            font-size: 38px;
+        }
+
+        .profit {
+            color: #86efac !important;
+            font-weight: bold;
+        }
+
+        .chart {
+            height: 150px;
+            margin: 30px 0;
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            gap: 10px;
+            border-bottom: 1px solid #ffffff44;
+        }
+
+        .chart span {
+            width: 25px;
+            border-radius: 5px 5px 0 0;
+            background: #60a5fa;
+        }
+
+        .chart span:nth-child(1) { height: 35%; }
+        .chart span:nth-child(2) { height: 50%; }
+        .chart span:nth-child(3) { height: 43%; }
+        .chart span:nth-child(4) { height: 65%; }
+        .chart span:nth-child(5) { height: 58%; }
+        .chart span:nth-child(6) { height: 78%; }
+        .chart span:nth-child(7) { height: 70%; }
+        .chart span:nth-child(8) { height: 95%; }
+
+        .card-footer {
+            color: #bfdbfe;
+            font-size: 14px;
+        }
+
+        .card-footer strong {
+            color: white;
+        }
+
+        .features {
+            padding: 90px 20px;
+            background: var(--light);
+        }
+
+        .section-title {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .section-title h2 {
+            margin: 15px 0;
+            font-size: 38px;
+        }
+
+        .section-title p {
+            color: var(--text);
+        }
+
+        .feature-grid {
+            max-width: 1180px;
+            margin: 45px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: white;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 20px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #dbeafe;
+            font-size: 24px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text);
+        }
+
+        .cta {
+            max-width: 1180px;
+            margin: 80px auto;
+            padding: 50px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            color: white;
+            background: var(--primary);
+        }
+
+        .cta h2 {
+            font-size: 32px;
+        }
+
+        .cta p {
+            margin-top: 8px;
+            color: #dbeafe;
+        }
+
+        .btn-white {
+            color: var(--primary);
+            background: white;
+            white-space: nowrap;
+        }
+
+        .footer {
+            padding: 45px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .footer p {
+            color: var(--text);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        @media (max-width: 850px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 45px;
+                padding-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                margin: 50px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .nav-actions .btn-login {
+                display: none;
+            }
+
+            .hero-buttons,
+            .hero-info {
+                flex-direction: column;
+            }
+
+            .hero-card h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="#" class="logo">
+                Invest<span>Wallet</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#sobre">Sobre</a>
+                <a href="#recursos">Recursos</a>
+                <a href="#vantagens">Vantagens</a>
+                <a href="#contato">Contato</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="/login" class="btn-login">Entrar</a>
+                <a href="/criar-conta" class="btn-primary">Criar conta</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="sobre">
+            <div>
+                <span class="tag">INVISTA DE FORMA INTELIGENTE</span>
+
+                <h1>
+                    Cuide melhor do seu dinheiro
+                    <strong>e alcance seus objetivos.</strong>
+                </h1>
+
+                <p>
+                    Tenha controle completo dos seus investimentos,
+                    acompanhe seus rendimentos e tome decisões melhores
+                    para o seu futuro financeiro.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="/criar-conta" class="btn-primary">
+                        Começar agora
+                    </a>
+
+                    
+                </div>
+
+                <div class="hero-info">
+                    <div>
+                        <strong>+10 mil</strong>
+                        <span>Investidores</span>
+                    </div>
+
+                    <div>
+                        <strong>R$ 50 mi</strong>
+                        <span>Investidos</span>
+                    </div>
+
+                    <div>
+                        <strong>99,9%</strong>
+                        <span>Disponibilidade</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="card-header">
+                    <span>Patrimônio total</span>
+                    <span class="status">●</span>
+                </div>
+
+                <h2>R$ 25.840,75</h2>
+
+                <p class="profit">+8,45% este mês</p>
+
+                <div class="chart">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="card-footer">
+                    <span>Rendimento acumulado</span>
+                    <strong>R$ 2.140,30</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="recursos">
+            <div class="section-title">
+                <span class="tag">RECURSOS</span>
+
+                <h2>
+                    Tudo para <strong>investir melhor.</strong>
+                </h2>
+
+                <p>
+                    Uma plataforma simples, segura e completa para
+                    acompanhar sua vida financeira.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Acompanhe sua carteira</h3>
+                    <p>
+                        Visualize seus ativos, rendimentos e evolução
+                        financeira em um único lugar.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Segurança</h3>
+                    <p>
+                        Seus dados protegidos com tecnologia moderna
+                        e boas práticas de segurança.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Alcance seus objetivos</h3>
+                    <p>
+                        Organize seus investimentos e acompanhe seu
+                        progresso financeiro.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cta" id="vantagens">
+            <div>
+                <h2>Comece a construir seu futuro hoje.</h2>
+
+                <p>
+                    Crie sua conta gratuitamente e tenha mais controle
+                    sobre suas decisões financeiras.
+                </p>
+            </div>
+
+            <a href="/criar-conta" class="btn-white">
+                Criar minha conta
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer" id="contato">
+        <div>
+            <a href="#" class="logo">
+                Invest<span>Wallet</span>
+            </a>
+
+            <p>Simplificando seus investimentos.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#">Termos de uso</a>
+            <a href="#">Privacidade</a>
+            <a href="mailto:contato@investwallet.com">
+                contato@investwallet.com
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>

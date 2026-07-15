@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS carteiras (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL UNIQUE,
+    saldo_disponivel REAL NOT NULL DEFAULT 0,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
